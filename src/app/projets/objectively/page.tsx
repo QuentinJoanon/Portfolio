@@ -1,119 +1,51 @@
 import React from 'react';
-import Link from 'next/link';
-import Image from 'next/image';
 import { Metadata } from 'next';
-import { BsArrowLeft, BsArrowUpRightSquare } from 'react-icons/bs';
+import ProjectDetail, { DetailList, DetailSection } from '@/components/ProjectDetail';
 
 export const metadata: Metadata = {
-  title: 'Objectively - SaaS d\'aide à la décision | Quentin Joanon',
-  description: 'Plateforme pour prendre des décisions en équipe avec des grilles d\'évaluation pondérées. Utilisé par Le Cèdre.',
+  title: 'Objectively - SaaS d\'évaluation multi-critères | Quentin Joanon',
+  description:
+    'SaaS B2B qui remplace Excel pour les évaluations collaboratives pondérées : fournisseurs, candidats, projets. Utilisé par Le Cèdre. Next.js, Supabase, Stripe.',
 };
 
 export default function ObjectivelyPage() {
   return (
-    <main className="mx-auto max-w-3xl px-4 py-12 sm:px-6 md:max-w-4xl">
-      <Link
-        href="/#projects"
-        className="mb-8 inline-flex items-center gap-2 text-neutral-600 transition-colors hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
-      >
-        <BsArrowLeft size={20} />
-        Retour
-      </Link>
+    <ProjectDetail
+      name="Objectively"
+      subtitle="SaaS B2B d'évaluation multi-critères"
+      badge="Mon produit"
+      image="/objectively.webp"
+      website="https://objectively.fr/"
+      stack={['Next.js', 'TypeScript', 'Supabase', 'PostgreSQL (RLS)', 'Supabase Realtime', 'Stripe', 'Tailwind CSS', 'Vercel']}
+    >
+      <DetailSection title="Le problème">
+        <p>
+          Choisir un fournisseur, un candidat ou un projet à plusieurs, c&apos;est souvent un fichier Excel
+          qui circule par mail, des versions qui se contredisent, et une décision qui repose sur le ressenti.
+        </p>
+        <p>
+          Objectively remplace ce fichier : vous définissez des critères, vous les pondérez, chaque évaluateur
+          note, et le score final se calcule tout seul.
+        </p>
+        <p>
+          Il est utilisé par Le Cèdre, centrale d&apos;achats de 12 000 organisations, pour ses évaluations
+          fournisseurs.
+        </p>
+      </DetailSection>
 
-      <article>
-        <header className="mb-12">
-          <h1 className="mb-4 text-4xl font-bold md:text-5xl">
-            Objectively
-          </h1>
-          <p className="text-xl text-neutral-600 dark:text-neutral-400">
-            SaaS pour décisions en équipe
-          </p>
-          <div className="mt-6">
-            <Link
-              href="https://objectively.fr/"
-              target="_blank"
-              className="inline-flex items-center gap-2 rounded-lg bg-neutral-900 dark:bg-white dark:text-neutral-900 px-6 py-3 font-semibold text-white transition-all hover:opacity-80"
-            >
-              Voir le site
-              <BsArrowUpRightSquare size={18} />
-            </Link>
-          </div>
-        </header>
-
-        <div className="mb-12 overflow-hidden rounded-xl shadow-xl">
-          <Image
-            src="/objectively.webp"
-            alt="Objectively"
-            width={1200}
-            height={800}
-            className="w-full"
-          />
-        </div>
-
-        <section className="mb-12 space-y-6 text-lg leading-relaxed">
-          <h2 className="text-2xl font-bold">Le projet</h2>
-
-          <p>
-            Une plateforme pour créer des grilles d'évaluation et prendre des décisions à plusieurs.
-            Tu définis des critères, tu les pondères, chaque membre de l'équipe note, et à la fin
-            t'as un score objectif.
-          </p>
-
-          <p>
-            Utilisé par Le Cèdre (un groupement de 12 000 structures) pour leurs achats et décisions stratégiques.
-          </p>
-        </section>
-
-        <section className="mb-12 space-y-6 text-lg leading-relaxed">
-          <h2 className="text-2xl font-bold">Ce que j'ai fait</h2>
-
-          <p>
-            SaaS complet de A à Z. Architecture multi-tenancy (chaque organisation a ses données isolées
-            grâce au Row Level Security de Supabase).
-          </p>
-
-          <p>
-            Intégration Stripe complète : abonnements, webhooks pour la synchro des statuts, gestion
-            automatique des renouvellements.
-          </p>
-
-          <p>
-            Système de permissions par rôles (admin, créateur de formulaires, simple évaluateur).
-            Invitations par email.
-          </p>
-
-          <p>
-            Stack : Next.js, TypeScript, Supabase, PostgreSQL, Stripe, TailwindCSS, Vercel.
-          </p>
-        </section>
-
-        <section className="mb-12">
-          <h2 className="mb-6 text-2xl font-bold">Les trucs intéressants techniquement</h2>
-          <ul className="space-y-3 text-lg">
-            <li>• Multi-tenancy avec RLS (Row Level Security) — chaque client ne voit que ses données</li>
-            <li>• Formulaires dynamiques avec calculs de scores pondérés</li>
-            <li>• Webhooks Stripe pour garder les abonnements synchro</li>
-          </ul>
-        </section>
-
-        <footer className="flex flex-col gap-4 border-t border-neutral-200 pt-8 dark:border-neutral-700 sm:flex-row sm:items-center sm:justify-between">
-          <Link
-            href="https://objectively.fr/"
-            target="_blank"
-            className="inline-flex items-center gap-2 font-semibold transition-colors hover:text-neutral-600 dark:hover:text-neutral-300"
-          >
-            Voir le site
-            <BsArrowUpRightSquare size={18} />
-          </Link>
-          <Link
-            href="/#projects"
-            className="inline-flex items-center gap-2 text-neutral-600 transition-colors hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
-          >
-            <BsArrowLeft size={18} />
-            Retour aux projets
-          </Link>
-        </footer>
-      </article>
-    </main>
+      <DetailSection title="Ce que j'ai construit">
+        <DetailList
+          items={[
+            'Grilles de critères hiérarchiques, avec une pondération contrôlée à chaque niveau',
+            'Deux modes : auto-évaluation par chaque option, ou comité de plusieurs évaluateurs pondérés',
+            'Évaluateurs externes sans compte, via un lien sécurisé',
+            'Espaces de travail multi-clients, données isolées par Row Level Security, invitations par email',
+            'Abonnements Stripe avec webhooks, du plan Pro jusqu\'à l\'offre Business sur devis',
+            'Exports PDF et CSV, bibliothèque de critères réutilisables, thèmes par espace',
+            'En cours : un module d\'enchères inversées en temps réel pour les acheteurs',
+          ]}
+        />
+      </DetailSection>
+    </ProjectDetail>
   );
 }

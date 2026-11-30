@@ -28,45 +28,71 @@ const technoLinks: { [key: string]: string } = {
   'PWA': 'https://web.dev/progressive-web-apps/',
   'IndexedDB': 'https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API',
   'Service Workers': 'https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API',
+  'LiveKit': 'https://livekit.io/',
+  'Vite': 'https://vite.dev/',
+  'Vitest': 'https://vitest.dev/',
+  'Netlify': 'https://www.netlify.com/',
+  'Resend': 'https://resend.com/',
 };
 
 const projects: Project[] = [
   {
-    name: 'Kronozen',
+    name: 'La Mise en Place',
     description:
-      'Une app de pointage pour artisans. Mon père est menuisier, je l\'ai faite à partir de ses besoins.',
-    image: '/kronozen.webp',
-    slug: 'kronozen',
-    website: 'https://kronozen.fr',
-    technos: ['Next.js', 'TypeScript', 'Supabase', 'PWA', 'TailwindCSS'],
-    highlight: 'Mon projet perso',
+      'Un chef de cuisine avait construit seul un prototype utilisé en service. J\'en ai fait un SaaS multi-utilisateurs : brigade, mode hors ligne, abonnements, scan des bons de livraison.',
+    image: '/lamisenplace.webp',
+    slug: 'la-mise-en-place',
+    website: 'https://www.lamisenplace.app/',
+    technos: ['Next.js', 'TypeScript', 'Supabase', 'Stripe', 'PWA'],
+    highlight: 'Mission en cours',
   },
   {
     name: 'Objectively',
     description:
-      'Un SaaS pour prendre des décisions en équipe avec des grilles d\'évaluation. Utilisé par Le Cèdre (groupement d\'achat). Stripe intégré, multi-tenancy.',
+      'Un SaaS B2B qui remplace Excel pour les évaluations à plusieurs : fournisseurs, candidats, projets. Utilisé par Le Cèdre, centrale d\'achats de 12 000 organisations.',
     image: '/objectively.webp',
     slug: 'objectively',
     website: 'https://objectively.fr/',
     technos: ['Next.js', 'TypeScript', 'Supabase', 'Stripe', 'TailwindCSS'],
+    highlight: 'Mon produit',
   },
   {
-    name: 'Alobees',
+    name: 'Welya',
     description:
-      'Automatisation pour une app de suivi de chantier. Des scripts pour faire communiquer le terrain et le bureau.',
-    image: '/alobees.webp',
-    slug: 'alobees',
-    website: 'https://alobees.com/',
-    technos: ['Google Apps Script', 'API REST', 'JavaScript'],
+      'Un SaaS de webinaires en direct, où un bug pendant le live coûte cher au client. Je stabilise le live, la performance des pages et les tests côté front.',
+    image: '/welya.webp',
+    slug: 'welya',
+    website: 'https://welya.io/',
+    technos: ['React', 'TypeScript', 'LiveKit', 'Vite', 'Vitest'],
+    highlight: 'Mission en cours',
+  },
+  {
+    name: 'KronoZen',
+    description:
+      'Feuilles d\'heures et planning pour les artisans du bâtiment, née des besoins de mon père, menuisier. Saisie en 30 secondes, même sans réseau sur le chantier.',
+    image: '/kronozen.webp',
+    slug: 'kronozen',
+    website: 'https://kronozen.fr',
+    technos: ['Next.js', 'TypeScript', 'Supabase', 'PWA', 'IndexedDB'],
+    highlight: 'Mon produit',
   },
   {
     name: 'MecateamCluster',
     description:
-      'Refonte du site d\'un réseau d\'entreprises ferroviaires. WordPress en back, Next.js en front.',
+      'Le site du pôle national de la maintenance ferroviaire. WordPress pour les éditeurs, Next.js pour la vitesse. Je le fais évoluer depuis 2023.',
     image: '/mecateamcluster.webp',
     slug: 'mecateamcluster',
     website: 'https://www.mecateamcluster.org/',
     technos: ['Next.js', 'TypeScript', 'WordPress Headless', 'Sass', 'GraphQL'],
+  },
+  {
+    name: 'TRAVIUM',
+    description:
+      'Une plateforme de recommandation rémunérée de projets de travaux, lancée en novembre 2026. Trois parcours simples, photos prises depuis la page, sans compte à créer.',
+    image: '/travium.webp',
+    slug: 'travium',
+    website: 'https://travium.fr/',
+    technos: ['Next.js', 'TypeScript', 'TailwindCSS', 'Netlify', 'Resend'],
   },
 ];
 
@@ -75,11 +101,11 @@ const ProjectsSection = () => {
     <section id="projects">
       <h1 className="text-center text-4xl font-bold">
         Projets
-        <hr className="mx-auto my-4 h-1 w-6 rounded border-0 bg-neutral-300 dark:bg-neutral-600" />
+        <hr className="mx-auto my-4 h-1 w-6 rounded-sm border-0 bg-neutral-300 dark:bg-neutral-600" />
       </h1>
 
       <p className="mx-auto mb-12 max-w-2xl text-center text-lg text-neutral-600 dark:text-neutral-400">
-        Les projets que j'ai construits et qui tournent.
+        Mes produits et mes missions récentes. Tous sont en ligne et utilisés.
       </p>
 
       <div className="flex flex-col space-y-28">

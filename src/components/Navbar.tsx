@@ -16,20 +16,24 @@ const NAV_ITEMS: Array<NavItem> = [
   { label: 'À propos', page: 'about' },
   { label: 'Expertise', page: 'expertise' },
   { label: 'Projets', page: 'projects' },
+  { label: 'Avis', page: 'testimonials' },
   { label: 'Contact', page: 'contact' },
 ];
 
-const Navbar = () => {
-  const { systemTheme, theme, setTheme } = useTheme();
-  const currentTheme = theme === 'system' ? systemTheme : theme;
-  const [navbar, setNavbar] = React.useState(false);
-  const [mounted, setMounted] = React.useState(false);
+const subscribeNoop = () => () => {};
 
-  React.useEffect(() => {
-    setMounted(true);
-  }, []);
+const Navbar = () => {
+  const { resolvedTheme: currentTheme, setTheme } = useTheme();
+  const [navbar, setNavbar] = React.useState(false);
+  // false during SSR and hydration, true once on the client: avoids a theme icon mismatch
+  const mounted = React.useSyncExternalStore(
+    subscribeNoop,
+    () => true,
+    () => false
+  );
+
   return (
-    <header className="fixed top-0 z-50 mx-auto w-full bg-white px-8 shadow dark:border-b dark:border-stone-600 dark:bg-stone-900 sm:px-20">
+    <header className="fixed top-0 z-50 mx-auto w-full bg-white px-8 shadow-sm sm:px-20 dark:border-b dark:border-stone-600 dark:bg-stone-900">
       <div className="justify-between md:flex md:items-center">
         <div>
           <div className="flex items-center justify-between py-3">
@@ -44,7 +48,7 @@ const Navbar = () => {
                   priority
                   unoptimized
                 />
-                <h2 className="bg-gradient-to-r from-purple-500 via-blue-500 to-cyan-400 bg-clip-text text-2xl font-bold text-transparent">
+                <h2 className="bg-linear-to-r from-purple-500 via-blue-500 to-cyan-400 bg-clip-text text-2xl font-bold text-transparent">
                   Quentin Joanon
                 </h2>
               </div>
@@ -62,14 +66,14 @@ const Navbar = () => {
               navbar ? 'block' : 'hidden'
             }`}
           >
-            <div className="items-center justify-center space-y-8 md:flex md:space-x-6 md:space-y-0">
+            <div className="items-center justify-center space-y-8 md:flex md:space-y-0 md:space-x-6">
               {NAV_ITEMS.map((item, idx) => {
                 return (
                   <Link
                     key={idx}
                     to={item.page}
                     className={
-                      'block cursor-pointer text-neutral-900 hover:text-neutral-500 dark:text-neutral-100 lg:inline-block'
+                      'block cursor-pointer text-neutral-900 hover:text-neutral-500 lg:inline-block dark:text-neutral-100'
                     }
                     activeClass="active"
                     spy={true}
@@ -83,8 +87,8 @@ const Navbar = () => {
                 );
               })}
 
-              {mounted && (
-                currentTheme === 'dark' ? (
+              {mounted &&
+                (currentTheme === 'dark' ? (
                   <button
                     onClick={() => setTheme('light')}
                     className="rounded-xl bg-slate-700 p-2"
@@ -98,8 +102,7 @@ const Navbar = () => {
                   >
                     <RiMoonLine size={25} className="text-slate-700" />
                   </button>
-                )
-              )}
+                ))}
             </div>
           </div>
         </div>

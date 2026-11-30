@@ -1,119 +1,55 @@
 import React from 'react';
-import Link from 'next/link';
-import Image from 'next/image';
 import { Metadata } from 'next';
-import { BsArrowLeft, BsArrowUpRightSquare } from 'react-icons/bs';
+import ProjectDetail, { DetailList, DetailSection } from '@/components/ProjectDetail';
 
 export const metadata: Metadata = {
-  title: 'Kronozen - App de pointage pour artisans | Quentin Joanon',
-  description: 'Application de suivi du temps pour artisans BTP. Simple, rapide, fait pour le terrain.',
+  title: 'KronoZen - Heures et planning pour artisans du BTP | Quentin Joanon',
+  description:
+    'PWA de feuilles d\'heures et de planning pour artisans et PME du bâtiment. Saisie en 30 secondes, fonctionne sans réseau. Next.js, Supabase, IndexedDB.',
 };
 
 export default function KronozenPage() {
   return (
-    <main className="mx-auto max-w-3xl px-4 py-12 sm:px-6 md:max-w-4xl">
-      <Link
-        href="/#projects"
-        className="mb-8 inline-flex items-center gap-2 text-neutral-600 transition-colors hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
-      >
-        <BsArrowLeft size={20} />
-        Retour
-      </Link>
+    <ProjectDetail
+      name="KronoZen"
+      subtitle="Feuilles d'heures et planning pour les artisans du bâtiment"
+      badge="Mon produit"
+      image="/kronozen.webp"
+      website="https://kronozen.fr"
+      stack={['Next.js', 'TypeScript', 'Supabase', 'PostgreSQL (RLS)', 'PWA', 'IndexedDB (Dexie)', 'TanStack Query', 'Tailwind CSS', 'shadcn/ui', 'PostHog']}
+    >
+      <DetailSection title="Pourquoi ce projet">
+        <p>
+          Mon père est menuisier. Chaque semaine, il passait des heures sur Excel et des bouts de papier
+          pour noter les heures de l&apos;équipe : combien sur tel chantier, quel jour, combien facturer ce mois-ci.
+        </p>
+        <p>
+          Les outils existants étaient trop compliqués (faits pour de grosses entreprises), trop chers,
+          ou inutilisables sur un chantier. J&apos;ai construit l&apos;outil dont il avait besoin, puis je l&apos;ai
+          ouvert aux autres artisans.
+        </p>
+      </DetailSection>
 
-      <article>
-        <header className="mb-12">
-          <span className="mb-4 inline-block rounded-full bg-neutral-200 dark:bg-neutral-700 px-3 py-1 text-sm">
-            Projet perso
-          </span>
-          <h1 className="mb-4 text-4xl font-bold md:text-5xl">
-            Kronozen
-          </h1>
-          <p className="text-xl text-neutral-600 dark:text-neutral-400">
-            App de pointage pour artisans
-          </p>
-          <div className="mt-6">
-            <Link
-              href="https://kronozen.fr"
-              target="_blank"
-              className="inline-flex items-center gap-2 rounded-lg bg-neutral-900 dark:bg-white dark:text-neutral-900 px-6 py-3 font-semibold text-white transition-all hover:opacity-80"
-            >
-              Voir le site
-              <BsArrowUpRightSquare size={18} />
-            </Link>
-          </div>
-        </header>
+      <DetailSection title="Ce que fait l'app">
+        <DetailList
+          items={[
+            'Saisie des heures en 30 secondes : chantier, heures, type (travail, congé, maladie)',
+            'Fonctionne sans réseau sur le chantier, synchronisation automatique au retour du réseau',
+            'Installable sur iPhone et Android, sans passer par un store',
+            'Deux espaces : le patron gère l\'équipe et les chantiers, le salarié saisit ses heures',
+            'Planning des chantiers par glisser-déposer, consultable par les salariés',
+            'Exports PDF pour le comptable, banque d\'heures supplémentaires, suivi par chantier',
+          ]}
+        />
+      </DetailSection>
 
-        <div className="mb-12 overflow-hidden rounded-xl shadow-xl">
-          <Image
-            src="/kronozen.webp"
-            alt="Kronozen"
-            width={1200}
-            height={800}
-            className="w-full"
-          />
-        </div>
-
-        <section className="mb-12 space-y-6 text-lg leading-relaxed">
-          <h2 className="text-2xl font-bold">Pourquoi ce projet</h2>
-
-          <p>
-            Mon père est menuisier. Chaque semaine il passait des heures sur Excel et des bouts de papier
-            pour noter ses heures. Combien sur tel chantier ? Quel jour ? Combien facturer ce mois-ci ?
-          </p>
-
-          <p>
-            Les outils qui existaient étaient soit trop compliqués (faits pour des grosses boîtes),
-            soit inutilisables sur le terrain, soit trop chers.
-          </p>
-
-          <p>
-            J'ai fait un truc simple : tu ouvres l'app, tu choisis le chantier, tu mets tes heures.
-            En fin de mois, la personne qui s'occupe de ça peux exporter toutes les données pour le comptable en un clic.
-          </p>
-        </section>
-
-        <section className="mb-12 space-y-6 text-lg leading-relaxed">
-          <h2 className="text-2xl font-bold">Comment c'est fait</h2>
-
-          <p>
-            C'est une PWA (Progressive Web App) — tu peux l'installer sur ton téléphone comme une vraie app.
-            Next.js, TypeScript, Supabase (PostgreSQL + Auth), TailwindCSS, Lemon Squeezy pour les paiements.
-          </p>
-
-          <p>
-            L'idée c'était de faire un truc qui va droit au but. Pas de fonctionnalités inutiles,
-            pas de menus dans tous les sens. Un artisan qui rentre du chantier veut juste noter ses heures
-            en 30 secondes, pas configurer 15 paramètres.
-          </p>
-        </section>
-
-        <section className="mb-12">
-          <h2 className="mb-6 text-2xl font-bold">Ce que ça m'a appris</h2>
-          <ul className="space-y-3 text-lg">
-            <li>• Construire un SaaS complet de A à Z (auth, paiements, dashboard admin)</li>
-            <li>• Faire une interface ultra simple pour des gens qui veulent pas passer 10 min à comprendre</li>
-            <li>• Écouter les retours utilisateurs et itérer</li>
-          </ul>
-        </section>
-
-        <footer className="flex flex-col gap-4 border-t border-neutral-200 pt-8 dark:border-neutral-700 sm:flex-row sm:items-center sm:justify-between">
-          <Link
-            href="https://kronozen.fr"
-            target="_blank"
-            className="inline-flex items-center gap-2 font-semibold transition-colors hover:text-neutral-600 dark:hover:text-neutral-300"
-          >
-            Voir le site
-            <BsArrowUpRightSquare size={18} />
-          </Link>
-          <Link
-            href="/#projects"
-            className="inline-flex items-center gap-2 text-neutral-600 transition-colors hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
-          >
-            <BsArrowLeft size={18} />
-            Retour aux projets
-          </Link>
-        </footer>
-      </article>
-    </main>
+      <DetailSection title="Ce que ça m'a appris">
+        <p>
+          Un SaaS complet de A à Z, de l&apos;authentification à la facturation. Et surtout : une interface
+          pensée pour des gens qui rentrent du chantier et ne veulent pas configurer 15 paramètres.
+          Chaque retour terrain de mon père et des premiers clients a changé quelque chose dans l&apos;app.
+        </p>
+      </DetailSection>
+    </ProjectDetail>
   );
 }
