@@ -25,7 +25,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="google-site-verification" content="LlSauuJ7yTB1YQ0IcznVnNVey6wFMMgz1eGTSxEa1W8" />
         <meta name="author" content="Quentin Joanon" />
-        <meta name="keywords" content="développeur web, JavaScript, React, Next.js, Node.js, Redux, TypeScript, portfolio, développeur frontend, développeur fullstack" />
+        <meta name="keywords" content="développeur fullstack, freelance, applications métiers, SaaS, React, Next.js, TypeScript, Supabase, PostgreSQL, Stripe, PWA, hors ligne, reprise de projet, Lyon, Mâcon" />
         <link rel="canonical" href="https://www.quentinjoanon.dev/" />
 
         {/* Schema.org JSON-LD */}
@@ -37,14 +37,19 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
               '@type': 'Person',
               name: 'Quentin Joanon',
               url: 'https://www.quentinjoanon.dev/',
-              jobTitle: 'Développeur Web JavaScript',
-              description: 'Développeur web spécialisé en JavaScript, React, Next.js et Node.js',
+              jobTitle: 'Développeur Fullstack, applications métiers et SaaS',
+              description: 'Développeur fullstack freelance : applications métiers et SaaS en production avec React, Next.js, TypeScript et Supabase',
+              address: {
+                '@type': 'PostalAddress',
+                addressRegion: 'Saône-et-Loire',
+                addressCountry: 'FR'
+              },
               sameAs: [
                 'https://github.com/quentinjoanon',
                 'https://www.linkedin.com/in/quentin-joanon',
                 'https://www.malt.fr/profile/quentinjoanon'
               ],
-              knowsAbout: ['JavaScript', 'React', 'Next.js', 'Node.js', 'TypeScript', 'Redux']
+              knowsAbout: ['React', 'Next.js', 'TypeScript', 'Supabase', 'PostgreSQL', 'Stripe', 'Progressive Web Apps', 'SaaS', 'LiveKit', 'WordPress headless']
             })
           }}
         />

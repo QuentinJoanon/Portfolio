@@ -3,15 +3,16 @@ import ContactSection from '@/components/ContactSection';
 import ExpertiseSection from '@/components/ExpertiseSection';
 import HeroSection from '@/components/HeroSection';
 import ProjectsSection from '@/components/ProjectsSection';
+import TestimonialsSection from '@/components/TestimonialsSection';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Quentin JOANON : Développeur Web Fullstack',
+  title: 'Quentin JOANON : Développeur Fullstack, applications métiers & SaaS',
   description:
-    'Développeur web fullstack freelance spécialisé React, Next.js, TypeScript, Supabase. Je conçois des applications web modernes : SaaS, dashboards, sites performants.',
+    'Développeur fullstack freelance React, Next.js, TypeScript, Supabase. Je conçois des applications métiers et SaaS en production, de zéro ou en reprise d\'un projet existant. Lyon, Mâcon, télétravail.',
   openGraph: {
-    title: 'Quentin JOANON : Développeur Web Fullstack',
-    description: 'Développeur web fullstack freelance. React, Next.js, TypeScript, Supabase. Applications web modernes, SaaS, sites performants.',
+    title: 'Quentin JOANON : Développeur Fullstack, applications métiers & SaaS',
+    description: 'Développeur fullstack freelance. Applications métiers et SaaS en production, de zéro ou en reprise. React, Next.js, TypeScript, Supabase.',
     url: 'https://www.quentinjoanon.dev/',
     siteName: 'Portfolio Quentin Joanon',
     locale: 'fr_FR',
@@ -21,14 +22,14 @@ export const metadata: Metadata = {
         url: 'https://www.quentinjoanon.dev/quentin_joanon.webp',
         width: 1200,
         height: 630,
-        alt: 'Quentin Joanon - Développeur Web Fullstack'
+        alt: 'Quentin Joanon - Développeur Fullstack'
       }
     ]
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Quentin JOANON : Développeur Web Fullstack',
-    description: 'Développeur web fullstack freelance. React, Next.js, TypeScript, Supabase.',
+    title: 'Quentin JOANON : Développeur Fullstack, applications métiers & SaaS',
+    description: 'Développeur fullstack freelance. Applications métiers et SaaS. React, Next.js, TypeScript, Supabase.',
     images: ['https://www.quentinjoanon.dev/quentin_joanon.webp']
   },
   robots: {
@@ -51,6 +52,7 @@ export default function Home() {
       <AboutSection />
       <ExpertiseSection />
       <ProjectsSection />
+      <TestimonialsSection />
       <ContactSection />
     </main>
   );

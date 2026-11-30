@@ -25,12 +25,12 @@ const ContactSection = () => {
       <div className="my-12 pb-12 md:pb-24 md:pt-16">
         <h1 className="text-center text-4xl font-bold">
           Contact
-          <hr className="mx-auto my-4 h-1 w-6 rounded border-0 bg-neutral-300 dark:bg-neutral-600" />
+          <hr className="mx-auto my-4 h-1 w-6 rounded-sm border-0 bg-neutral-300 dark:bg-neutral-600" />
         </h1>
 
         <div className="mx-auto max-w-2xl text-center">
           <p className="mt-6 text-lg">
-            Un projet ? Une question ? Écris-moi.
+            Un projet, une app à reprendre, une question ? Écrivez-moi.
           </p>
 
           <div className="mt-10 space-y-6">
@@ -64,7 +64,8 @@ const ContactSection = () => {
           </div>
 
           <p className="mt-10 text-neutral-600 dark:text-neutral-400">
-            Freelance dispo — Télétravail ou sur place (axe Paris / Lyon).
+            Freelance en télétravail, basé entre Lyon et Mâcon. Déplacements possibles
+            2 jours par semaine sur l'axe Paris–Lyon.
           </p>
         </div>
       </div>

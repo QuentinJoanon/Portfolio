@@ -16,6 +16,7 @@ const NAV_ITEMS: Array<NavItem> = [
   { label: 'À propos', page: 'about' },
   { label: 'Expertise', page: 'expertise' },
   { label: 'Projets', page: 'projects' },
+  { label: 'Avis', page: 'testimonials' },
   { label: 'Contact', page: 'contact' },
 ];
 
