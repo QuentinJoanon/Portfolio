@@ -3,8 +3,8 @@ import Link from 'next/link';
 import { Annonce, Fonds, Nav, delai as d } from '@/components/site/Haut';
 
 export const metadata: Metadata = {
+  // Next ajoute déjà noindex sur la page 404.
   title: 'Page introuvable | Quentin Joanon',
-  robots: { index: false },
 };
 
 /* Page 404, au style du site : on renvoie vers ce qui intéresse le visiteur. */
