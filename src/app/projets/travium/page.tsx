@@ -3,6 +3,7 @@ import { Metadata } from 'next';
 import ProjectDetail, { DetailList, DetailSection } from '@/components/ProjectDetail';
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://www.quentinjoanon.dev/projets/travium' },
   title: 'TRAVIUM - Plateforme de recommandation de travaux | Quentin Joanon',
   description:
     'Plateforme de recommandation rémunérée de projets de travaux, lancée en novembre 2026. Next.js statique, Netlify, Resend.',

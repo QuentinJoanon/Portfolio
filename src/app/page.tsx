@@ -7,6 +7,7 @@ import TestimonialsSection from '@/components/TestimonialsSection';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://www.quentinjoanon.dev/' },
   title: 'Quentin JOANON : Développeur Fullstack, applications métiers & SaaS',
   description:
     'Développeur fullstack freelance React, Next.js, TypeScript, Supabase. Je conçois des applications métiers et SaaS en production, de zéro ou en reprise d\'un projet existant. Lyon, Mâcon, télétravail.',

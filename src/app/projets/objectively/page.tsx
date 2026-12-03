@@ -3,6 +3,7 @@ import { Metadata } from 'next';
 import ProjectDetail, { DetailList, DetailSection } from '@/components/ProjectDetail';
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://www.quentinjoanon.dev/projets/objectively' },
   title: 'Objectively - SaaS d\'évaluation multi-critères | Quentin Joanon',
   description:
     'SaaS B2B qui remplace Excel pour les évaluations collaboratives pondérées : fournisseurs, candidats, projets. Utilisé par Le Cèdre. Next.js, Supabase, Stripe.',
