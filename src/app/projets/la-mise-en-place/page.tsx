@@ -3,6 +3,7 @@ import { Metadata } from 'next';
 import ProjectDetail, { DetailList, DetailSection } from '@/components/ProjectDetail';
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://www.quentinjoanon.dev/projets/la-mise-en-place' },
   title: 'La Mise en Place - Reprise d\'un prototype en SaaS | Quentin Joanon',
   description:
     'Reprise du prototype d\'un chef de cuisine et passage à un SaaS multi-utilisateurs : brigade, mode hors ligne, Stripe, scan des bons de livraison. Next.js, Supabase.',

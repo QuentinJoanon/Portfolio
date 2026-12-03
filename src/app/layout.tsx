@@ -26,7 +26,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <meta name="google-site-verification" content="LlSauuJ7yTB1YQ0IcznVnNVey6wFMMgz1eGTSxEa1W8" />
         <meta name="author" content="Quentin Joanon" />
         <meta name="keywords" content="développeur fullstack, freelance, applications métiers, SaaS, React, Next.js, TypeScript, Supabase, PostgreSQL, Stripe, PWA, hors ligne, reprise de projet, Lyon, Mâcon" />
-        <link rel="canonical" href="https://www.quentinjoanon.dev/" />
 
         {/* Schema.org JSON-LD */}
         <script

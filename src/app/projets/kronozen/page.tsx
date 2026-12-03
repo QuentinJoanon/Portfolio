@@ -3,6 +3,7 @@ import { Metadata } from 'next';
 import ProjectDetail, { DetailList, DetailSection } from '@/components/ProjectDetail';
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://www.quentinjoanon.dev/projets/kronozen' },
   title: 'KronoZen - Heures et planning pour artisans du BTP | Quentin Joanon',
   description:
     'PWA de feuilles d\'heures et de planning pour artisans et PME du bâtiment. Saisie en 30 secondes, fonctionne sans réseau. Next.js, Supabase, IndexedDB.',

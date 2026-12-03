@@ -3,6 +3,7 @@ import { Metadata } from 'next';
 import ProjectDetail, { DetailList, DetailSection } from '@/components/ProjectDetail';
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://www.quentinjoanon.dev/projets/mecateamcluster' },
   title: 'MecateamCluster - Site Next.js et WordPress headless | Quentin Joanon',
   description:
     'Site du pôle national de la maintenance ferroviaire. WordPress headless pour les éditeurs, Next.js pour la performance. Mission suivie depuis 2023.',

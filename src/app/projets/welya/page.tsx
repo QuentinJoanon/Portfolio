@@ -3,6 +3,7 @@ import { Metadata } from 'next';
 import ProjectDetail, { DetailList, DetailSection } from '@/components/ProjectDetail';
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://www.quentinjoanon.dev/projets/welya' },
   title: 'Welya - Fiabiliser un SaaS de webinaires en direct | Quentin Joanon',
   description:
     'Mission front sur un SaaS de webinaires en direct : stabilisation du live, performance des pages, tests. React, TypeScript, LiveKit.',
