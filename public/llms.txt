@@ -10,7 +10,7 @@ Il conçoit avec l'IA et reste responsable de ce qui part en production : archit
 - Passage en production d'un prototype : à partir de 3 900 € (comptes et équipes, données cloisonnées, abonnements Stripe, sécurité, sauvegardes, suivi des erreurs, mise en ligne).
 - SaaS de lancement : à partir de 9 900 € (maquettes de chaque écran validées avant le code, socle connexion, équipes, paiement, emails, plus la fonction métier clé).
 - Garde de prod (maintenance) : à partir de 390 € par mois (niveau Essentiel), 890 € par mois (niveau Croissance).
-- Renfort produit en régie : 450 € par jour.
+- Renfort produit en régie : 500 € par jour.
 - Mêmes tarifs en direct ou via Malt.
 
 ## Pages

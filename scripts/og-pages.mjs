@@ -45,7 +45,7 @@ const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
     ['Passage en production', 'dès 3 900 €'],
     ['SaaS de lancement', 'dès 9 900 €'],
     ['Garde de prod', 'dès 390 € / mois'],
-    ['Renfort produit', '450 € / jour'],
+    ['Renfort produit', '500 € / jour'],
   ];
   const grille = lignes
     .map(([o, p], i) => {

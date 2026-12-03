@@ -55,8 +55,8 @@ export const GRILLE: LigneTarif[] = [
   },
   {
     offre: 'Renfort produit',
-    prix: `450${NB}€`,
-    montant: 450,
+    prix: `500${NB}€`,
+    montant: 500,
     unite: 'jour',
     pour: 'Une équipe produit qui a besoin de quelqu’un de fiable.',
     inclus: 'Régie à la journée : bugs, incidents, stabilisation, fonctionnalités, recette avant mise en production.',
@@ -180,7 +180,7 @@ export const FAQ_TARIFS = [
   },
   {
     q: `Quel est votre tarif journalier${NB}?`,
-    r: `450${NB}€ HT par jour, pour renforcer une équipe produit en régie. Pour un projet, je préfère le forfait${NB}: vous connaissez le prix avant de commencer.`,
+    r: `500${NB}€ HT par jour, pour renforcer une équipe produit en régie. Pour un projet, je préfère le forfait${NB}: vous connaissez le prix avant de commencer.`,
   },
   {
     q: `Les prix sont-ils les mêmes en passant par Malt${NB}?`,

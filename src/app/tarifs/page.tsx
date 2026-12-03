@@ -7,7 +7,7 @@ import { SITE, metaPage } from '@/lib/metadonnees';
 
 const TITRE = 'Tarifs : combien coûte un SaaS sur mesure ? | Quentin Joanon';
 const DESCRIPTION =
-  'Prix affichés HT : audit 900 €, passage en production dès 3 900 €, SaaS de lancement dès 9 900 €, garde de prod dès 390 €/mois, renfort 450 €/jour.';
+  'Prix affichés HT : audit 900 €, passage en production dès 3 900 €, SaaS de lancement dès 9 900 €, garde de prod dès 390 €/mois, renfort 500 €/jour.';
 
 export const metadata: Metadata = metaPage({ titre: TITRE, description: DESCRIPTION, chemin: '/tarifs' });
 
@@ -69,7 +69,7 @@ export default function Tarifs() {
             <p className="lead entre" style={d(0.22)}>
               Un audit de reprise coûte 900&nbsp;€. Un passage en production démarre à 3&nbsp;900&nbsp;€, un SaaS de
               lancement à 9&nbsp;900&nbsp;€, la garde de prod à 390&nbsp;€ par mois. Pour renforcer une équipe&nbsp;:
-              450&nbsp;€ par jour. Tout est au forfait, avec un prix fixe annoncé avant de commencer.
+              500&nbsp;€ par jour. Tout est au forfait, avec un prix fixe annoncé avant de commencer.
             </p>
             <div className="ctas entre" style={d(0.32)}>
               <Link className="btn btn-soleil" href="/#contact">

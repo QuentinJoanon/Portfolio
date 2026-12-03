@@ -223,7 +223,7 @@ export const OFFRES_SUITE: Offre[] = [
     pastille: 'Pour les équipes',
     titre: 'Renfort produit',
     pour: "Votre équipe a besoin de quelqu'un qui livre vite sans casser la production.",
-    prix: `450${NB}€`,
+    prix: `500${NB}€`,
     prixDetail: 'HT par jour, en régie',
     points: [
       'Intégration à vos outils et vos rituels',
@@ -311,7 +311,7 @@ export const AVIS: [Avis[], Avis[]] = [
 export const FAQ = [
   {
     q: `Combien coûte une application${NB}?`,
-    r: `Ça dépend du périmètre. Je travaille au forfait${NB}: après un échange, et un audit si l'app existe déjà, je vous annonce un prix fixe par palier, validé avant de commencer. Repères${NB}: audit de reprise 900${NB}€, passage en production à partir de 3${NB}900${NB}€, SaaS de lancement à partir de 9${NB}900${NB}€, garde de prod à partir de 390${NB}€ par mois, renfort d'équipe 450${NB}€ par jour. Tout est hors taxes, et la page Tarifs donne des exemples chiffrés.`,
+    r: `Ça dépend du périmètre. Je travaille au forfait${NB}: après un échange, et un audit si l'app existe déjà, je vous annonce un prix fixe par palier, validé avant de commencer. Repères${NB}: audit de reprise 900${NB}€, passage en production à partir de 3${NB}900${NB}€, SaaS de lancement à partir de 9${NB}900${NB}€, garde de prod à partir de 390${NB}€ par mois, renfort d'équipe 500${NB}€ par jour. Tout est hors taxes, et la page Tarifs donne des exemples chiffrés.`,
   },
   {
     q: `Mon app a été faite avec Lovable, Bolt, Cursor ou un outil no-code, et elle casse en production. Pouvez-vous la reprendre${NB}?`,

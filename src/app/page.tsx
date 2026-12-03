@@ -8,7 +8,7 @@ import { BandeauMots, Duel, Faq, Methode, Offres, Parcours, Projets } from '@/co
 
 const TITRE = 'Quentin Joanon · Développeur freelance Next.js et SaaS';
 const DESCRIPTION =
-  'Du prototype au SaaS qui tient en production. Audit, passage en production et SaaS de lancement au forfait, renfort à 450 € par jour. Lyon, Mâcon, remote.';
+  'Du prototype au SaaS qui tient en production. Audit, passage en production et SaaS de lancement au forfait, renfort à 500 € par jour. Lyon, Mâcon, remote.';
 
 export const metadata: Metadata = metaPage({ titre: TITRE, description: DESCRIPTION, chemin: '/' });
 
