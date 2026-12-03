@@ -326,15 +326,20 @@ footer.pied a { color: var(--sur-sombre-2); }
 .anim .rv.in { opacity: 1; transform: none; }
 .anim .hero .entre { opacity: 0; transform: translateY(24px); animation: entre .9s var(--ease) forwards; animation-delay: var(--d, 0s); }
 @keyframes entre { to { opacity: 1; transform: none; } }
+/* Le titre et l'accroche sont visibles dès le premier affichage (LCP) : ils glissent sans fondu. */
+.anim .hero h1.entre, .anim .hero .lead.entre { opacity: 1; animation-name: glisse; }
+@keyframes glisse { to { transform: none; } }
 
 /* ===== V5 : encore plus de peps ===== */
 .progres { position: fixed; top: 0; left: 0; right: 0; height: 4px; z-index: 100; background: linear-gradient(90deg, var(--soleil-1), var(--soleil-2), var(--violet)); transform-origin: left; transform: scaleX(0); pointer-events: none; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* Halo qui suit la souris + dégradé qui ondule */
-.sombre, .cas.sombre { background: radial-gradient(560px circle at var(--mx, 78%) var(--my, -10%), rgba(255, 255, 255, .15), transparent 70%), var(--grad); }
-.anim .hero, .anim .contact { background-size: 100% 100%, 220% 220%; animation: houle 14s ease-in-out infinite alternate; }
-@keyframes houle { from { background-position: 0 0, 0% 30%; } to { background-position: 0 0, 100% 70%; } }
+.sombre, .cas.sombre { background: var(--grad); }
+.sombre::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(560px circle at var(--mx, 78%) var(--my, -10%), rgba(255, 255, 255, .15), transparent 70%); }
+/* Le dégradé ondule par déplacement d'un calque (animation composée par le GPU, sans repeindre). */
+.anim .hero::before, .anim .contact::before { content: ""; position: absolute; z-index: -2; top: 0; left: 0; width: 220%; height: 220%; background: var(--grad); pointer-events: none; will-change: transform; animation: houle 14s ease-in-out infinite alternate; }
+@keyframes houle { from { transform: translate(0, -16.4%); } to { transform: translate(-54.5%, -38.2%); } }
 
 /* Mot qui tourne dans le titre */
 .rot { display: inline-grid; vertical-align: baseline; }
