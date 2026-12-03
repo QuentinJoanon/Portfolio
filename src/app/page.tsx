@@ -1,60 +1,40 @@
-import AboutSection from '@/components/AboutSection';
-import ContactSection from '@/components/ContactSection';
-import ExpertiseSection from '@/components/ExpertiseSection';
-import HeroSection from '@/components/HeroSection';
-import ProjectsSection from '@/components/ProjectsSection';
-import TestimonialsSection from '@/components/TestimonialsSection';
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
+import Avis from '@/components/site/Avis';
+import Contact from '@/components/site/Contact';
+import Hero from '@/components/site/Hero';
+import { FAQ } from '@/content/accueil';
+import { metaPage } from '@/lib/metadonnees';
+import { BandeauMots, Duel, Faq, Methode, Offres, Parcours, Projets } from '@/components/site/Sections';
 
-export const metadata: Metadata = {
-  alternates: { canonical: 'https://www.quentinjoanon.dev/' },
-  title: 'Quentin JOANON : Développeur Fullstack, applications métiers & SaaS',
-  description:
-    'Développeur fullstack freelance React, Next.js, TypeScript, Supabase. Je conçois des applications métiers et SaaS en production, de zéro ou en reprise d\'un projet existant. Lyon, Mâcon, télétravail.',
-  openGraph: {
-    title: 'Quentin JOANON : Développeur Fullstack, applications métiers & SaaS',
-    description: 'Développeur fullstack freelance. Applications métiers et SaaS en production, de zéro ou en reprise. React, Next.js, TypeScript, Supabase.',
-    url: 'https://www.quentinjoanon.dev/',
-    siteName: 'Portfolio Quentin Joanon',
-    locale: 'fr_FR',
-    type: 'website',
-    images: [
-      {
-        url: 'https://www.quentinjoanon.dev/quentin_joanon.webp',
-        width: 1200,
-        height: 630,
-        alt: 'Quentin Joanon - Développeur Fullstack'
-      }
-    ]
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Quentin JOANON : Développeur Fullstack, applications métiers & SaaS',
-    description: 'Développeur fullstack freelance. Applications métiers et SaaS. React, Next.js, TypeScript, Supabase.',
-    images: ['https://www.quentinjoanon.dev/quentin_joanon.webp']
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    }
-  }
+const TITRE = 'Quentin Joanon · Développeur freelance Next.js et SaaS';
+const DESCRIPTION =
+  'Du prototype au SaaS qui tient en production. Audit, passage en production et SaaS de lancement au forfait, renfort à 450 € par jour. Lyon, Mâcon, remote.';
+
+export const metadata: Metadata = metaPage({ titre: TITRE, description: DESCRIPTION, chemin: '/' });
+
+/* La FAQ de l'accueil, lisible par les moteurs et les assistants. */
+const DONNEES_FAQ = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.r } })),
 };
 
-export default function Home() {
+export default function Accueil() {
   return (
-    <main className="mx-auto max-w-3xl px-4 sm:px-6 md:max-w-5xl">
-      <HeroSection />
-      <AboutSection />
-      <ExpertiseSection />
-      <ProjectsSection />
-      <TestimonialsSection />
-      <ContactSection />
-    </main>
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(DONNEES_FAQ) }} />
+      <Hero />
+      <main className="feuille">
+        <Duel />
+        <BandeauMots />
+        <Projets />
+        <Offres />
+        <Methode />
+        <Avis />
+        <Parcours />
+        <Faq />
+      </main>
+      <Contact />
+    </>
   );
 }

@@ -1,0 +1,30 @@
+# Quentin Joanon · Développeur freelance Next.js · Product engineer SaaS
+
+> Concepteur d'applications métiers et de SaaS en React, Next.js, TypeScript et Supabase. Reprend des prototypes (faits main ou avec Lovable, Bolt, Cursor) pour les passer en production, lance des SaaS au forfait et renforce des équipes produit. Basé entre Lyon et Mâcon (France), en télétravail, jusqu'à 2 jours par semaine sur site sur l'axe Paris–Lyon. Supermalter sur Malt, 5,0 sur 8 avis.
+
+Il conçoit avec l'IA et reste responsable de ce qui part en production : architecture, sécurité, tests, recette.
+
+## Offres et prix (hors taxes, en euros)
+
+- Audit de reprise : 900 €, forfait de 2 jours, déduit du passage en production si le client continue.
+- Passage en production d'un prototype : à partir de 3 900 € (comptes et équipes, données cloisonnées, abonnements Stripe, sécurité, sauvegardes, suivi des erreurs, mise en ligne).
+- SaaS de lancement : à partir de 9 900 € (maquettes de chaque écran validées avant le code, socle connexion, équipes, paiement, emails, plus la fonction métier clé).
+- Garde de prod (maintenance) : à partir de 390 € par mois (niveau Essentiel), 890 € par mois (niveau Croissance).
+- Renfort produit en régie : 450 € par jour.
+- Mêmes tarifs en direct ou via Malt.
+
+## Pages
+
+- [Tarifs et exemples de prix](https://www.quentinjoanon.dev/tarifs)
+- [Accueil : offres, méthode, avis](https://www.quentinjoanon.dev/)
+- [La Mise en Place : reprise d'un prototype de chef de cuisine en SaaS](https://www.quentinjoanon.dev/projets/la-mise-en-place)
+- [Welya : renfort sur un SaaS de webinaires en direct](https://www.quentinjoanon.dev/projets/welya)
+- [Objectively : SaaS d'évaluation multicritère, utilisé par Le Cèdre](https://www.quentinjoanon.dev/projets/objectively)
+- [KronoZen : feuilles d'heures hors ligne pour artisans](https://www.quentinjoanon.dev/projets/kronozen)
+- [MecateamCluster : site headless pour un réseau ferroviaire](https://www.quentinjoanon.dev/projets/mecateamcluster)
+
+## Contact
+
+- Email : contact@quentinjoanon.dev
+- Malt : https://www.malt.fr/profile/quentinjoanon
+- LinkedIn : https://www.linkedin.com/in/quentin-joanon/

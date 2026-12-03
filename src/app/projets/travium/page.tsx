@@ -1,17 +1,19 @@
 import React from 'react';
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
+import { metaPage } from '@/lib/metadonnees';
 import ProjectDetail, { DetailList, DetailSection } from '@/components/ProjectDetail';
 
-export const metadata: Metadata = {
-  alternates: { canonical: 'https://www.quentinjoanon.dev/projets/travium' },
-  title: 'TRAVIUM - Plateforme de recommandation de travaux | Quentin Joanon',
+export const metadata: Metadata = metaPage({
+  titre: 'TRAVIUM - Plateforme de recommandation de travaux | Quentin Joanon',
   description:
     'Plateforme de recommandation rémunérée de projets de travaux, lancée en novembre 2026. Next.js statique, Netlify, Resend.',
-};
+  chemin: '/projets/travium',
+});
 
 export default function TraviumPage() {
   return (
     <ProjectDetail
+      slug="travium"
       name="TRAVIUM"
       subtitle="Recommandation rémunérée de projets de travaux"
       period="Lancé en novembre 2026"

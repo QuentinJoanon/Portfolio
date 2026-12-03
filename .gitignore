@@ -37,3 +37,9 @@ yarn-error.log*
 next-env.d.ts
 
 /docs
+
+# maquettes de la refonte (photos tierces, jamais publiées)
+/maquettes
+
+# configuration locale de l'aperçu
+/.claude/launch.json

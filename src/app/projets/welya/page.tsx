@@ -1,17 +1,19 @@
 import React from 'react';
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
+import { metaPage } from '@/lib/metadonnees';
 import ProjectDetail, { DetailList, DetailSection } from '@/components/ProjectDetail';
 
-export const metadata: Metadata = {
-  alternates: { canonical: 'https://www.quentinjoanon.dev/projets/welya' },
-  title: 'Welya - Fiabiliser un SaaS de webinaires en direct | Quentin Joanon',
+export const metadata: Metadata = metaPage({
+  titre: 'Welya - Fiabiliser un SaaS de webinaires en direct | Quentin Joanon',
   description:
     'Mission front sur un SaaS de webinaires en direct : stabilisation du live, performance des pages, tests. React, TypeScript, LiveKit.',
-};
+  chemin: '/projets/welya',
+});
 
 export default function WelyaPage() {
   return (
     <ProjectDetail
+      slug="welya"
       name="Welya"
       subtitle="SaaS de webinaires en direct"
       badge="Mission en cours"

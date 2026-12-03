@@ -6,5 +6,4 @@ module.exports = {
   singleQuote: true,
   tabWidth: 2,
   indentStyle: 'space',
-  plugins: ['prettier-plugin-tailwindcss'],
 };

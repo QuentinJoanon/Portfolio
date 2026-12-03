@@ -1,21 +1,23 @@
 import React from 'react';
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
+import { metaPage } from '@/lib/metadonnees';
 import ProjectDetail, { DetailList, DetailSection } from '@/components/ProjectDetail';
 
-export const metadata: Metadata = {
-  alternates: { canonical: 'https://www.quentinjoanon.dev/projets/la-mise-en-place' },
-  title: 'La Mise en Place - Reprise d\'un prototype en SaaS | Quentin Joanon',
+export const metadata: Metadata = metaPage({
+  titre: 'La Mise en Place - Reprise d\'un prototype en SaaS | Quentin Joanon',
   description:
-    'Reprise du prototype d\'un chef de cuisine et passage à un SaaS multi-utilisateurs : brigade, mode hors ligne, Stripe, scan des bons de livraison. Next.js, Supabase.',
-};
+    "Reprise du prototype d'un chef de cuisine en SaaS multi-utilisateurs : brigade, hors ligne, Stripe, scan des bons de livraison. Next.js, Supabase.",
+  chemin: '/projets/la-mise-en-place',
+});
 
 export default function LaMiseEnPlacePage() {
   return (
     <ProjectDetail
+      slug="la-mise-en-place"
       name="La Mise en Place"
       subtitle="Application de gestion pour chefs de cuisine et leurs brigades"
-      badge="Mission en cours"
-      period="Depuis juillet 2026"
+      badge="Mission livrée"
+      period="2026"
       image="/lamisenplace.webp"
       website="https://www.lamisenplace.app/"
       stack={['Next.js', 'React', 'TypeScript', 'Supabase', 'PostgreSQL (RLS)', 'Stripe', 'PWA', 'Tailwind CSS', 'Vercel', 'Resend', 'Vitest']}
@@ -39,14 +41,20 @@ export default function LaMiseEnPlacePage() {
           par palier. Le client sait à chaque étape ce qu&apos;il paie et ce qu&apos;il obtient.
         </p>
         <p>
-          La vitrine est passée en production début août 2026. L&apos;application complète a ouvert au public
-          une semaine plus tard. Depuis, les paliers suivants s&apos;enchaînent.
+          À partir du cahier des charges, j&apos;ai ensuite maquetté l&apos;application complète&nbsp;: chaque
+          parcours, écran par écran, la vitrine et le design system. Le chef a validé les maquettes avant que le
+          développement commence. Elles sont restées la référence commune pendant tout le projet.
+        </p>
+        <p>
+          Une vitrine a d&apos;abord été mise en ligne. L&apos;application a ensuite été construite et livrée
+          palier par palier, chacun validé avec le chef avant de passer au suivant.
         </p>
       </DetailSection>
 
       <DetailSection title="Ce que j'ai construit">
         <DetailList
           items={[
+            "Maquettes de l'application complète et design system, validés avant le développement",
             'Comptes, établissements et brigade, avec des données cloisonnées par établissement (Row Level Security)',
             'Fiche technique et food cost calculés en direct, au prix du jour',
             'Mercuriale alimentée par une simple photo du bon de livraison (lecture automatique)',
