@@ -1,16 +1,19 @@
 import React from 'react';
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
+import { metaPage } from '@/lib/metadonnees';
 import ProjectDetail, { DetailList, DetailSection } from '@/components/ProjectDetail';
 
-export const metadata: Metadata = {
-  title: 'KronoZen - Heures et planning pour artisans du BTP | Quentin Joanon',
+export const metadata: Metadata = metaPage({
+  titre: 'KronoZen - Heures et planning pour artisans du BTP | Quentin Joanon',
   description:
     'PWA de feuilles d\'heures et de planning pour artisans et PME du bâtiment. Saisie en 30 secondes, fonctionne sans réseau. Next.js, Supabase, IndexedDB.',
-};
+  chemin: '/projets/kronozen',
+});
 
 export default function KronozenPage() {
   return (
     <ProjectDetail
+      slug="kronozen"
       name="KronoZen"
       subtitle="Feuilles d'heures et planning pour les artisans du bâtiment"
       badge="Mon produit"

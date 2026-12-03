@@ -1,16 +1,19 @@
 import React from 'react';
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
+import { metaPage } from '@/lib/metadonnees';
 import ProjectDetail, { DetailList, DetailSection } from '@/components/ProjectDetail';
 
-export const metadata: Metadata = {
-  title: 'Objectively - SaaS d\'évaluation multi-critères | Quentin Joanon',
+export const metadata: Metadata = metaPage({
+  titre: 'Objectively - SaaS d\'évaluation multi-critères | Quentin Joanon',
   description:
     'SaaS B2B qui remplace Excel pour les évaluations collaboratives pondérées : fournisseurs, candidats, projets. Utilisé par Le Cèdre. Next.js, Supabase, Stripe.',
-};
+  chemin: '/projets/objectively',
+});
 
 export default function ObjectivelyPage() {
   return (
     <ProjectDetail
+      slug="objectively"
       name="Objectively"
       subtitle="SaaS B2B d'évaluation multi-critères"
       badge="Mon produit"

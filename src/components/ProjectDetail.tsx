@@ -1,9 +1,14 @@
-import React from 'react';
-import Link from 'next/link';
 import Image from 'next/image';
-import { BsArrowLeft, BsArrowUpRightSquare } from 'react-icons/bs';
+import Link from 'next/link';
+import Contact from './site/Contact';
+import { SITE } from '@/lib/metadonnees';
+import { Annonce, Coche, Fonds, Nav, delai as d, lienExterne } from './site/Haut';
+
+/* Gabarit des études de cas (/projets/...), au style de la page d'accueil. */
 
 type ProjectDetailProps = {
+  /** Segment d'URL de la page, pour le fil d'Ariane des données structurées. */
+  slug: string;
   name: string;
   subtitle: string;
   image: string;
@@ -15,22 +20,36 @@ type ProjectDetailProps = {
   children: React.ReactNode;
 };
 
+/** Dimensions réelles des captures, pour réserver la bonne place avant chargement. */
+const DIMENSIONS: Record<string, [number, number]> = {
+  '/lamisenplace.webp': [1200, 800],
+  '/welya.webp': [1200, 800],
+  '/objectively.webp': [1899, 905],
+  '/mecateamcluster.webp': [1144, 894],
+  '/kronozen.webp': [1900, 908],
+  '/travium.webp': [1200, 800],
+};
+
 export const DetailSection = ({ title, children }: { title: string; children: React.ReactNode }) => (
-  <section className="mb-12 space-y-6 text-lg leading-relaxed">
-    <h2 className="text-2xl font-bold">{title}</h2>
+  <section className="bloc rv">
+    <h2>{title}</h2>
     {children}
   </section>
 );
 
 export const DetailList = ({ items }: { items: string[] }) => (
-  <ul className="space-y-3 text-lg">
+  <ul className="liste">
     {items.map((item) => (
-      <li key={item}>• {item}</li>
+      <li key={item}>
+        <Coche couleur="#2442C8" />
+        <span>{item}</span>
+      </li>
     ))}
   </ul>
 );
 
 const ProjectDetail = ({
+  slug,
   name,
   subtitle,
   image,
@@ -41,77 +60,99 @@ const ProjectDetail = ({
   stack,
   children,
 }: ProjectDetailProps) => {
+  const [largeur, hauteur] = DIMENSIONS[image] ?? [1200, 800];
+  // Le titre se règle sur son mot le plus long, pour ne jamais passer sous la capture.
+  const motLePlusLong = Math.max(...name.split(/\s+/).map((m) => m.length));
+  const domaine = new URL(website).hostname.replace(/^www\./, '');
+  const filAriane = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${SITE}/` },
+      { '@type': 'ListItem', position: 2, name, item: `${SITE}/projets/${slug}` },
+    ],
+  };
   return (
-    <main className="mx-auto max-w-3xl px-4 pb-12 pt-32 sm:px-6 md:max-w-4xl">
-      <Link
-        href="/#projects"
-        className="mb-8 inline-flex items-center gap-2 text-neutral-600 transition-colors hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
-      >
-        <BsArrowLeft size={20} />
-        Retour
-      </Link>
-
-      <article>
-        <header className="mb-12">
-          {badge && (
-            <span className="mb-4 inline-block rounded-full bg-neutral-200 px-3 py-1 text-sm dark:bg-neutral-700">
-              {badge}
-            </span>
-          )}
-          <h1 className="mb-4 text-4xl font-bold md:text-5xl">{name}</h1>
-          <p className="text-xl text-neutral-600 dark:text-neutral-400">{subtitle}</p>
-          {period && <p className="mt-2 text-sm text-neutral-500">{period}</p>}
-          <div className="mt-6">
-            <Link
-              href={website}
-              target="_blank"
-              className="inline-flex items-center gap-2 rounded-lg bg-neutral-900 px-6 py-3 font-semibold text-white transition-all hover:opacity-80 dark:bg-white dark:text-neutral-900"
-            >
-              {websiteLabel}
-              <BsArrowUpRightSquare size={18} />
-            </Link>
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(filAriane) }} />
+      <Annonce />
+      <header className="sombre hero projet-hero">
+        <Fonds />
+        <div className="wrap">
+          <Nav />
+          <div className="projet-grid">
+            <div className="projet-texte">
+              <Link className="retour entre" href="/#projets" style={d(0.02)}>
+                <span aria-hidden="true">←</span> Tous les projets
+              </Link>
+              {(badge || period) && (
+                <div className="pastilles entre" style={d(0.08)}>
+                  {badge && <span className="pastille verre">{badge}</span>}
+                  {period && <span className="pastille verre">{period}</span>}
+                </div>
+              )}
+              <h1 className="entre" style={{ ...d(0.15), '--mot': motLePlusLong } as React.CSSProperties}>
+                {name}
+              </h1>
+              <p className="lead entre" style={d(0.25)}>
+                {subtitle}
+              </p>
+              <div className="ctas entre" style={d(0.35)}>
+                <a className="btn btn-soleil" href={website} {...lienExterne}>
+                  {websiteLabel} <span className="fl" aria-hidden="true">↗</span>
+                </a>
+                <Link className="btn btn-verre" href="/#contact">
+                  Parler de votre projet
+                </Link>
+              </div>
+            </div>
+            <div className="projet-capture entre" style={d(0.3)}>
+              <div className="navig-barre" aria-hidden="true">
+                <i />
+                <i />
+                <i />
+                <span>{domaine}</span>
+              </div>
+              <Image
+                src={image}
+                alt={`Capture d'écran de ${name}`}
+                width={largeur}
+                height={hauteur}
+                priority
+                sizes="(max-width: 960px) 100vw, 620px"
+              />
+            </div>
           </div>
-        </header>
-
-        <div className="mb-12 overflow-hidden rounded-xl shadow-xl">
-          <Image src={image} alt={name} width={1200} height={800} className="w-full" />
         </div>
+      </header>
 
-        {children}
+      <main className="feuille">
+        <article className="wrap article">
+          {children}
 
-        <section className="mb-12">
-          <h2 className="mb-4 text-2xl font-bold">Stack</h2>
-          <div className="flex flex-wrap gap-2">
-            {stack.map((tech) => (
-              <span
-                key={tech}
-                className="rounded-full bg-neutral-200 px-3 py-1 text-sm dark:bg-neutral-700"
-              >
-                {tech}
-              </span>
-            ))}
-          </div>
-        </section>
+          <section className="bloc rv">
+            <h2>Stack</h2>
+            <ul className="stack-pastilles">
+              {stack.map((tech) => (
+                <li key={tech} className="pastille">
+                  {tech}
+                </li>
+              ))}
+            </ul>
+          </section>
 
-        <footer className="flex flex-col gap-4 border-t border-neutral-200 pt-8 dark:border-neutral-700 sm:flex-row sm:items-center sm:justify-between">
-          <Link
-            href={website}
-            target="_blank"
-            className="inline-flex items-center gap-2 font-semibold transition-colors hover:text-neutral-600 dark:hover:text-neutral-300"
-          >
-            {websiteLabel}
-            <BsArrowUpRightSquare size={18} />
-          </Link>
-          <Link
-            href="/#projects"
-            className="inline-flex items-center gap-2 text-neutral-600 transition-colors hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
-          >
-            <BsArrowLeft size={18} />
-            Retour aux projets
-          </Link>
-        </footer>
-      </article>
-    </main>
+          <footer className="projet-fin rv">
+            <a className="btn btn-bleu" href={website} {...lienExterne}>
+              {websiteLabel} <span className="fl" aria-hidden="true">↗</span>
+            </a>
+            <Link className="retour-bas" href="/#projets">
+              <span aria-hidden="true">←</span> Retour aux projets
+            </Link>
+          </footer>
+        </article>
+      </main>
+      <Contact />
+    </>
   );
 };
 
